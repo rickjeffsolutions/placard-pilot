@@ -1,0 +1,103 @@
+{
+  "name": "placard-pilot-pro",
+  "version": "2.1.4",
+  "description": "HazMat placard compliance dashboard — stop getting rejected at the terminal",
+  "private": true,
+  "author": "Reuben Okwuosa <reuben@placard-pilot.io>",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3741",
+    "build": "tsc && vite build",
+    "build:staging": "NODE_ENV=staging tsc && vite build --mode staging",
+    "preview": "vite preview --port 3742",
+    "lint": "eslint src --ext .ts,.tsx --max-warnings 0",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\"",
+    "gen:dg-codes": "node scripts/fetch-dg-codes.mjs",
+    "gen:placards": "node scripts/generate-placard-matrix.mjs",
+    "validate:un-table": "node scripts/validate-un-number-table.mjs",
+    "seed:dev": "node scripts/seed-dev-db.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build"
+  },
+  "dependencies": {
+    "@-ai/sdk": "^0.24.1",
+    "@radix-ui/react-dialog": "^1.0.5",
+    "@radix-ui/react-dropdown-menu": "^2.0.6",
+    "@radix-ui/react-select": "^2.0.0",
+    "@radix-ui/react-toast": "^1.1.5",
+    "@radix-ui/react-tooltip": "^1.0.7",
+    "@stripe/stripe-js": "^3.4.1",
+    "@tanstack/react-query": "^5.40.0",
+    "@tanstack/react-table": "^8.17.3",
+    "axios": "^1.7.2",
+    "clsx": "^2.1.1",
+    "date-fns": "^3.6.0",
+    "framer-motion": "^11.2.6",
+    "lucide-react": "^0.395.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.52.0",
+    "react-pdf": "^9.1.0",
+    "react-router-dom": "^6.23.1",
+    "tailwind-merge": "^2.3.0",
+    "zod": "^3.23.8",
+    "zustand": "^4.5.2"
+  },
+  "devDependencies": {
+    "@storybook/react": "^8.1.10",
+    "@storybook/react-vite": "^8.1.10",
+    "@testing-library/jest-dom": "^6.4.6",
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^20.14.5",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.1",
+    "@typescript-eslint/parser": "^7.13.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "@vitest/coverage-v8": "^1.6.0",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "jsdom": "^24.1.0",
+    "postcss": "^8.4.38",
+    "prettier": "^3.3.2",
+    "storybook": "^8.1.10",
+    "tailwindcss": "^3.4.4",
+    "typescript": "^5.5.2",
+    "vite": "^5.3.1",
+    "vitest": "^1.6.0"
+  },
+  "config": {
+    "api_base": "https://api.placard-pilot.io/v2",
+    "stripe_pk": "stripe_key_live_4qYdfTvMw8z2CjpKBx9R00bPxRfiCY3sNdHmVeZ",
+    "sentry_dsn": "https://f3a91bc2d4e8@o994821.ingest.sentry.io/5501873",
+    "mapbox_token": "mb_pk_eyJ1IjoicGxhY2FyZHBpbG90IiwiYSI6ImNsdWN3OHR3NjBiNjkya3M0anN5ZnNsMnUifQ.xTvR3mNqKz8bW2pL9dQ7Yg"
+  },
+  "keywords": [
+    "hazmat",
+    "placard",
+    "dot",
+    "49cfr",
+    "dangerous-goods",
+    "compliance",
+    "trucking",
+    "freight"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/placard-pilot/placard-pilot-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/placard-pilot/placard-pilot-pro/issues"
+  }
+}
